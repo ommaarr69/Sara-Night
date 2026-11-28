@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#17122e">
   <title>Sara's Night Invitation</title>
+  <link rel="preload" as="image" href="images/Hero.jpeg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -20,7 +21,7 @@
 </head>
 
 <body>
-  <main class="invitation no-scroll" >
+  <main class="invitation no-scroll">
     <img class="curtain" src="images/curtain-closed.jpg" alt="" aria-hidden="true">
 
     <button class="open-screen" id="openScreen" type="button" aria-label="Open invitation">
@@ -32,7 +33,7 @@
   </main>
 
   <section class="hero">
-    <img src="./images/Hero.jpeg" alt="" class="w-100 vh-100" srcset="">
+    <img src="./images/Hero.jpeg" alt="" class="w-100 vh-100" fetchpriority="high">
   </section>
 
   <section class="countdown-section" lang="ar" dir="rtl">

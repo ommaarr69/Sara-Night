@@ -1,6 +1,45 @@
 const openScreen = document.getElementById('openScreen');
 const openingVideo = document.getElementById('openingVideo');
 const curtain = document.querySelector('.curtain');
+const heroImage = document.querySelector('.hero img');
+let openingFinished = false;
+
+const finishOpening = async () => {
+  if (openingFinished) {
+    return;
+  }
+  openingFinished = true;
+  curtain.style.opacity = '0';
+
+  if (heroImage) {
+    try {
+      await heroImage.decode();
+    } catch (error) {
+      console.error('Unable to prepare the hero image for display:', error);
+    }
+  }
+
+  const hideOpening = () => {
+    curtain.hidden = true;
+    openScreen.hidden = true;
+    document.body.classList.remove('no-scroll');
+  };
+
+  openScreen.classList.add('is-fading');
+  openScreen.addEventListener('transitionend', (event) => {
+    if (event.target === openScreen && event.propertyName === 'opacity') {
+      hideOpening();
+    }
+  }, { once: true });
+  setTimeout(hideOpening, 900);
+};
+
+openingVideo.addEventListener('ended', finishOpening);
+openingVideo.addEventListener('error', () => {
+  console.error('The opening video could not be played.');
+  finishOpening();
+});
+
 window.addEventListener("load", () => {
   setTimeout(() => {
     window.scrollTo(0, 0);
@@ -11,19 +50,15 @@ openScreen.addEventListener('click', () => {
   openScreen.disabled = true;
 
   if (openingVideo) {
-    openingVideo.play().catch(() => { });
+    openingVideo.play().catch((error) => {
+      console.error('Unable to play the opening video:', error);
+      finishOpening();
+    });
   }
 
   setTimeout(() => {
     curtain.style.opacity = '0';
   }, 900);
-
-  setTimeout(() => {
-    curtain.hidden = true;
-    openScreen.hidden = true;
-  }, 2900);
-  document.body.classList.remove('no-scroll');
-
 });
 
 const countdown = document.getElementById('countdown');

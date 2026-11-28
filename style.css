@@ -27,6 +27,14 @@ body {
   overflow-y: auto;
 }
 
+.hero {
+  background-color: var(--cream);
+}
+
+.hero img {
+  display: block;
+}
+
 .countdown-section {
   position: relative;
   min-height: 100svh;
@@ -470,6 +478,12 @@ body {
   background: transparent;
   cursor: pointer;
   color: var(--cream);
+  transition: opacity 0.8s ease;
+}
+
+.open-screen.is-fading {
+  opacity: 0;
+  pointer-events: none;
 }
 
 #openingVideo {
