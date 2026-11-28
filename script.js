@@ -58,7 +58,7 @@ const finishOpening = async () => {
       hideOpening();
     }
   }, { once: true });
-  setTimeout(hideOpening, 900);
+  setTimeout(hideOpening, 600);
 };
 
 openingVideo.addEventListener('ended', finishOpening);
@@ -77,6 +77,7 @@ openScreen.addEventListener('click', () => {
   openScreen.disabled = true;
 
   if (openingVideo) {
+    openingVideo.playbackRate = 1.25;
     openingVideo.play().catch((error) => {
       console.error('Unable to play the opening video:', error);
       finishOpening();
@@ -91,7 +92,7 @@ openScreen.addEventListener('click', () => {
 
   setTimeout(() => {
     curtain.style.opacity = '0';
-  }, 900);
+  }, 300);
 });
 
 const countdown = document.getElementById('countdown');
