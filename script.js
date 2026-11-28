@@ -1,8 +1,33 @@
 const openScreen = document.getElementById('openScreen');
 const openingVideo = document.getElementById('openingVideo');
+const backgroundAudio = document.getElementById('backgroundAudio');
+const musicToggle = document.getElementById('musicToggle');
 const curtain = document.querySelector('.curtain');
 const heroImage = document.querySelector('.hero img');
 let openingFinished = false;
+
+const updateMusicToggle = () => {
+  const isPlaying = backgroundAudio && !backgroundAudio.paused;
+  musicToggle.classList.toggle('paused', !isPlaying);
+  musicToggle.setAttribute('aria-pressed', String(Boolean(isPlaying)));
+  musicToggle.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
+  musicToggle.title = isPlaying ? 'Pause music' : 'Play music';
+};
+
+musicToggle.addEventListener('click', () => {
+  if (backgroundAudio.paused) {
+    backgroundAudio.play().catch((error) => {
+      console.error('Unable to play the background audio:', error);
+    });
+  } else {
+    backgroundAudio.pause();
+  }
+});
+
+backgroundAudio.addEventListener('play', updateMusicToggle);
+backgroundAudio.addEventListener('pause', updateMusicToggle);
+backgroundAudio.addEventListener('ended', updateMusicToggle);
+updateMusicToggle();
 
 const finishOpening = async () => {
   if (openingFinished) {
@@ -23,6 +48,8 @@ const finishOpening = async () => {
     curtain.hidden = true;
     openScreen.hidden = true;
     document.body.classList.remove('no-scroll');
+    musicToggle.hidden = false;
+    requestAnimationFrame(() => musicToggle.classList.add('is-visible'));
   };
 
   openScreen.classList.add('is-fading');
@@ -53,6 +80,12 @@ openScreen.addEventListener('click', () => {
     openingVideo.play().catch((error) => {
       console.error('Unable to play the opening video:', error);
       finishOpening();
+    });
+  }
+
+  if (backgroundAudio) {
+    backgroundAudio.play().catch((error) => {
+      console.error('Unable to play the background audio:', error);
     });
   }
 
