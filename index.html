@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17122e">
+  <title>Sara's Night Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=Amiri:wght@400;700&amp;display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="invitation no-scroll" >
+    <img class="curtain" src="images/curtain-closed.jpg" alt="" aria-hidden="true">
+
+    <button class="open-screen" id="openScreen" type="button" aria-label="Open invitation">
+      <video id="openingVideo" src="images/curtain-video-BAKLj3Y5.webm" preload="metadata" playsinline muted>
+      </video>
+      <span class="open-hint"><span aria-hidden="true">✦</span> افتح الدعوة <span aria-hidden="true">✦</span></span>
+    </button>
+
+  </main>
+
+  <section class="hero">
+    <img src="./images/Hero.jpeg" alt="" class="w-100 vh-100" srcset="">
+  </section>
+
+  <section class="countdown-section" lang="ar" dir="rtl">
+    <img src="images/Decoration1.webp" class="countdown-decoration" alt="">
+    <div class="countdown-content">
+      <p class="countdown-eyebrow">العد التنازلي</p>
+      <h1>فاضل كام يوم ونولعها</h1>
+      <div class="countdown" id="countdown" role="timer" aria-label="الوقت المتبقي حتى 20 يناير 2027">
+        <div class="countdown-unit">
+          <span class="countdown-value" data-countdown="days">٠</span>
+          <span class="countdown-label">أيام</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-countdown="hours">٠</span>
+          <span class="countdown-label">ساعات</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-countdown="minutes">٠</span>
+          <span class="countdown-label">دقائق</span>
+        </div>
+        <div class="countdown-unit">
+          <span class="countdown-value" data-countdown="seconds">٠</span>
+          <span class="countdown-label">ثواني</span>
+        </div>
+      </div>
+      <img class="countdown-corner countdown-corner-left" src="images/Corner.webp" alt="" aria-hidden="true">
+      <img class="countdown-corner countdown-corner-right" src="images/Corner.webp" alt="" aria-hidden="true">
+    </div>
+
+    <img class="countdown-divider" src="./images/Divider.webp" alt="" aria-hidden="true">
+
+  </section>
+
+  <section class="saveTheDate">
+    <img src="./images/Savethedate.jpeg" class="w-100 h-100" alt="" srcset="">
+  </section>
+
+  <section class="dancers-section" lang="ar" dir="rtl">
+    <span class="countdown-eyebrow">لبس الحنة</span>
+    <p>البسوا دلع وهشتكة</p>
+    <div class="dancer-gallery">
+      <img class="dancer-image" src="./images/dancerLeft.webp" data-alternate-src="./images/dancerRight.webp" alt="">
+
+      <img class="countdown-corner countdown-corner-left" src="images/Corner.webp" alt="" aria-hidden="true">
+      <img class="countdown-corner countdown-corner-right" src="images/Corner.webp" alt="" aria-hidden="true">
+    </div>
+  </section>
+
+  <section class="location-section" lang="ar" dir="rtl" aria-labelledby="location-title">
+    <img src="./images/Decoration.webp" class="location-decoration w-100" alt="" aria-hidden="true">
+    <div class="location-backdrop">
+      <img class="location-background" src="./images/Red Henna Night Backdrop.webp" alt="" aria-hidden="true">
+      <div class="location-card">
+        <p class="location-eyebrow" id="location-title">المكان</p>
+        <h2>حي الأشجار</h2>
+        <p class="location-building">عمارة 229</p>
+        <p class="location-invitation">مستنينكم تشرفونا وتشاركوا معانا ليلة ما تتنسيش</p>
+        <p class="location-date">20 / 1 / 2027</p>
+        <a class="location-map-link" href="https://maps.app.goo.gl/jZKZC5v6bPhEqBn2A" target="_blank"
+          rel="noopener noreferrer">Google Maps</a>
+      </div>
+    </div>
+    <img class="location-divider" src="./images/Divider.webp" alt="" aria-hidden="true">
+  </section>
+
+  <section class="celebration-note" lang="ar" dir="rtl" aria-labelledby="celebration-title">
+    <div class="celebration-note-content">
+      <h2 id="celebration-title">حنة سارة</h2>
+      <time class="celebration-date" datetime="2027-01-20">20 / 1 / 2027</time>
+      <p>وجودكم هو أجمل هدية، وأجمل بداية لفرحتنا</p>
+    </div>
+  </section>
+
+  <footer class="brand-footer" aria-label="Wedding Invitations Eg social links">
+    <p class="brand-footer-text">
+      <span>CREATED BY</span>
+      <strong>Wedding Invitations</strong>
+    </p>
+
+    <div class="brand-footer-icons">
+      <a href="https://wa.me/201018708633" target="_blank" rel="noopener" class="brand-icon"
+        aria-label="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.35a9.83 9.83 0 0 0 4.62 1.17h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7C17.19 3.04 14.7 2 12.04 2Zm0 1.67c2.22 0 4.3.87 5.87 2.44a8.26 8.26 0 0 1 2.43 5.8c0 4.55-3.7 8.25-8.26 8.25a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.78.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.39c0-4.55 3.7-8.21 8.19-8.21Zm-4.42 4.68c-.15 0-.4.06-.61.29-.21.24-.8.78-.8 1.9s.82 2.21.94 2.36c.11.16 1.6 2.55 3.95 3.47 1.95.77 2.35.62 2.77.58.42-.04 1.36-.55 1.55-1.09.19-.53.19-.99.13-1.09-.06-.1-.21-.15-.44-.27-.23-.11-1.36-.67-1.57-.75-.21-.08-.36-.11-.51.12-.15.23-.59.75-.72.9-.13.16-.27.17-.5.06-.23-.12-.96-.36-1.83-1.14-.68-.6-1.13-1.35-1.27-1.58-.13-.23-.01-.35.1-.47.11-.11.23-.27.35-.4.11-.14.15-.23.23-.39.08-.16.04-.29-.02-.4-.06-.12-.51-1.26-.72-1.72-.19-.44-.38-.39-.51-.4a9.7 9.7 0 0 0-.44-.01Z" />
+        </svg>
+      </a>
+
+      <a href="https://www.instagram.com/wedding.invitations.eg" target="_blank" rel="noopener" class="brand-icon"
+        aria-label="Follow us on Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+          aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4.2" />
+          <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+
+      <a href="https://www.tiktok.com/@wedding.invitationss?is_from_webapp=1&amp;sender_device=pc" target="_blank"
+        rel="noopener" class="brand-icon" aria-label="Follow us on TikTok">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path
+            d="M16.6 2h-3.2v13.2a2.9 2.9 0 1 1-2.05-2.78V9.13a6.1 6.1 0 1 0 5.25 6.04V8.62a7.9 7.9 0 0 0 4.6 1.47V6.9a4.7 4.7 0 0 1-4.6-4.9Z" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
