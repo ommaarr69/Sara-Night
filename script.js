@@ -58,7 +58,7 @@ const finishOpening = async () => {
       hideOpening();
     }
   }, { once: true });
-  setTimeout(hideOpening, 600);
+  setTimeout(hideOpening, 400);
 };
 
 openingVideo.addEventListener('ended', finishOpening);
@@ -77,18 +77,18 @@ openScreen.addEventListener('click', () => {
   openScreen.disabled = true;
 
   if (openingVideo) {
-    openingVideo.playbackRate = 1.25;
+    openingVideo.playbackRate = 2.2;
     openingVideo.play().catch((error) => {
       console.error('Unable to play the opening video:', error);
       finishOpening();
     });
   }
 
-  if (backgroundAudio) {
-    backgroundAudio.play().catch((error) => {
-      console.error('Unable to play the background audio:', error);
-    });
-  }
+  // if (backgroundAudio) {
+  //   backgroundAudio.play().catch((error) => {
+  //     console.error('Unable to play the background audio:', error);
+  //   });
+  // }
 
   setTimeout(() => {
     curtain.style.opacity = '0';
