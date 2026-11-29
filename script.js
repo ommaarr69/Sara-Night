@@ -58,7 +58,7 @@ const finishOpening = async () => {
       hideOpening();
     }
   }, { once: true });
-  setTimeout(hideOpening, 400);
+  setTimeout(hideOpening, 100);
 };
 
 openingVideo.addEventListener('ended', finishOpening);
@@ -76,23 +76,21 @@ document.body.classList.add('no-scroll');
 openScreen.addEventListener('click', () => {
   openScreen.disabled = true;
 
+  curtain.style.opacity = '0';
   if (openingVideo) {
-    openingVideo.playbackRate = 2.2;
+    openingVideo.playbackRate = 2.5;
     openingVideo.play().catch((error) => {
       console.error('Unable to play the opening video:', error);
       finishOpening();
     });
   }
 
-  // if (backgroundAudio) {
-  //   backgroundAudio.play().catch((error) => {
-  //     console.error('Unable to play the background audio:', error);
-  //   });
-  // }
+  if (backgroundAudio) {
+    backgroundAudio.play().catch((error) => {
+      console.error('Unable to play the background audio:', error);
+    });
+  }
 
-  setTimeout(() => {
-    curtain.style.opacity = '0';
-  }, 300);
 });
 
 const countdown = document.getElementById('countdown');
