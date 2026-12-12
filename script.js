@@ -50,10 +50,10 @@ const finishOpening = async () => {
     }
     openingHidden = true;
     window.clearTimeout(hideOpeningTimeout);
-    curtain.hidden = true;
     openScreen.hidden = true;
     document.body.classList.remove('no-scroll');
     musicToggle.hidden = false;
+    curtain.hidden = true;
     requestAnimationFrame(() => musicToggle.classList.add('is-visible'));
   };
 
@@ -63,8 +63,8 @@ const finishOpening = async () => {
     }
   }, { once: true });
   hideOpeningTimeout = window.setTimeout(hideOpening, 1000);
-  curtain.style.opacity = '0';
   openScreen.classList.add('is-fading');
+  curtain.style.opacity = '0';
 };
 
 openingVideo.addEventListener('ended', finishOpening);
@@ -82,9 +82,9 @@ document.body.classList.add('no-scroll');
 openScreen.addEventListener('click', () => {
   openScreen.disabled = true;
 
-  curtain.style.opacity = '0';
   if (openingVideo) {
-    openingVideo.playbackRate = 1.7;
+    curtain.style.opacity = '0';
+    openingVideo.playbackRate = 2;
     openingVideo.play().catch((error) => {
       console.error('Unable to play the opening video:', error);
       finishOpening();
