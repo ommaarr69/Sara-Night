@@ -34,8 +34,6 @@ const finishOpening = async () => {
     return;
   }
   openingFinished = true;
-  curtain.style.opacity = '0';
-
   if (heroImage) {
     try {
       await heroImage.decode();
@@ -44,7 +42,14 @@ const finishOpening = async () => {
     }
   }
 
+  let openingHidden = false;
+  let hideOpeningTimeout;
   const hideOpening = () => {
+    if (openingHidden) {
+      return;
+    }
+    openingHidden = true;
+    window.clearTimeout(hideOpeningTimeout);
     curtain.hidden = true;
     openScreen.hidden = true;
     document.body.classList.remove('no-scroll');
@@ -52,13 +57,14 @@ const finishOpening = async () => {
     requestAnimationFrame(() => musicToggle.classList.add('is-visible'));
   };
 
-  openScreen.classList.add('is-fading');
   openScreen.addEventListener('transitionend', (event) => {
     if (event.target === openScreen && event.propertyName === 'opacity') {
       hideOpening();
     }
   }, { once: true });
-  setTimeout(hideOpening, 100);
+  hideOpeningTimeout = window.setTimeout(hideOpening, 1000);
+  curtain.style.opacity = '0';
+  openScreen.classList.add('is-fading');
 };
 
 openingVideo.addEventListener('ended', finishOpening);
@@ -78,7 +84,7 @@ openScreen.addEventListener('click', () => {
 
   curtain.style.opacity = '0';
   if (openingVideo) {
-    openingVideo.playbackRate = 2.5;
+    openingVideo.playbackRate = 1.7;
     openingVideo.play().catch((error) => {
       console.error('Unable to play the opening video:', error);
       finishOpening();
