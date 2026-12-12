@@ -73,7 +73,12 @@ const finishOpening = async () => {
   hideOpeningTimeout = window.setTimeout(hideOpening, 1000);
 };
 
-openingVideo.addEventListener('ended', finishOpening);
+openingVideo.addEventListener('ended', () => {
+  openingVideo.currentTime = Math.max(0, openingVideo.duration - 0.001);
+  openingVideo.pause();
+  musicToggle.hidden = false;
+  requestAnimationFrame(() => musicToggle.classList.add('is-visible'));
+});
 openingVideo.addEventListener('error', () => {
   console.error('The opening video could not be played.');
   finishOpening();
