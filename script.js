@@ -4,7 +4,11 @@ const backgroundAudio = document.getElementById('backgroundAudio');
 const musicToggle = document.getElementById('musicToggle');
 const curtain = document.querySelector('.curtain');
 const heroImage = document.querySelector('.hero img');
+let openingStarted = false;
 let openingFinished = false;
+
+openingVideo.loop = false;
+openingVideo.preload = 'auto';
 
 const updateMusicToggle = () => {
   const isPlaying = backgroundAudio && !backgroundAudio.paused;
@@ -42,6 +46,11 @@ const finishOpening = async () => {
     }
   }
 
+  document.body.classList.remove('no-scroll');
+  document.querySelector('.invitation').classList.remove('no-scroll');
+  curtain.classList.add('is-fading');
+  openScreen.classList.add('is-fading');
+
   let openingHidden = false;
   let hideOpeningTimeout;
   const hideOpening = () => {
@@ -51,7 +60,6 @@ const finishOpening = async () => {
     openingHidden = true;
     window.clearTimeout(hideOpeningTimeout);
     openScreen.hidden = true;
-    document.body.classList.remove('no-scroll');
     musicToggle.hidden = false;
     curtain.hidden = true;
     requestAnimationFrame(() => musicToggle.classList.add('is-visible'));
@@ -63,8 +71,6 @@ const finishOpening = async () => {
     }
   }, { once: true });
   hideOpeningTimeout = window.setTimeout(hideOpening, 1000);
-  openScreen.classList.add('is-fading');
-  curtain.style.opacity = '0';
 };
 
 openingVideo.addEventListener('ended', finishOpening);
@@ -80,23 +86,42 @@ window.addEventListener("load", () => {
 });
 document.body.classList.add('no-scroll');
 openScreen.addEventListener('click', () => {
+  if (openingStarted) {
+    return;
+  }
+  openingStarted = true;
   openScreen.disabled = true;
+  document.body.classList.remove('no-scroll');
+  document.querySelector('.invitation').classList.remove('no-scroll');
 
-  if (openingVideo) {
-    curtain.style.opacity = '0';
-    openingVideo.playbackRate = 2;
-    openingVideo.play().catch((error) => {
-      console.error('Unable to play the opening video:', error);
-      finishOpening();
-    });
-  }
+  curtain.classList.add('is-fading');
+  const openHint = openScreen.querySelector('.open-hint');
+  openHint.addEventListener('transitionend', (event) => {
+    if (event.target === openHint && event.propertyName === 'opacity') {
+      openHint.hidden = true;
+    }
+  }, { once: true });
+  openHint.classList.add('is-fading');
+  openingVideo.play().catch((error) => {
+    console.error('Unable to play the opening video:', error);
+    finishOpening();
+  });
 
-  if (backgroundAudio) {
-    backgroundAudio.play().catch((error) => {
-      console.error('Unable to play the background audio:', error);
-    });
-  }
-
+  backgroundAudio.currentTime = 0;
+  backgroundAudio.volume = 0;
+  backgroundAudio.play().then(() => {
+    let volume = 0;
+    const fadeAudio = window.setInterval(() => {
+      volume = Math.min(1, volume + 0.05);
+      backgroundAudio.volume = volume;
+      if (volume >= 1) {
+        window.clearInterval(fadeAudio);
+      }
+    }, 120);
+  }).catch((error) => {
+    backgroundAudio.volume = 1;
+    console.error('Unable to play the background audio:', error);
+  });
 });
 
 const countdown = document.getElementById('countdown');
