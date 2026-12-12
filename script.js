@@ -73,12 +73,7 @@ const finishOpening = async () => {
   hideOpeningTimeout = window.setTimeout(hideOpening, 1000);
 };
 
-openingVideo.addEventListener('ended', () => {
-  openingVideo.currentTime = Math.max(0, openingVideo.duration - 0.001);
-  openingVideo.pause();
-  musicToggle.hidden = false;
-  requestAnimationFrame(() => musicToggle.classList.add('is-visible'));
-});
+openingVideo.addEventListener('ended', finishOpening);
 openingVideo.addEventListener('error', () => {
   console.error('The opening video could not be played.');
   finishOpening();
@@ -107,6 +102,7 @@ openScreen.addEventListener('click', () => {
     }
   }, { once: true });
   openHint.classList.add('is-fading');
+  openingVideo.playbackRate = 2;
   openingVideo.play().catch((error) => {
     console.error('Unable to play the opening video:', error);
     finishOpening();
